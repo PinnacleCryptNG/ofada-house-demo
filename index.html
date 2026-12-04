@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofada House: Lagos home cooking, delivered</title>
+<meta name="description" content="Tap a dish and it lands on your plate. What you see is what the rider brings. Jollof, ofada stew, dodo, suya and more, delivered across Lagos.">
+<meta property="og:title" content="Ofada House: set your plate">
+<meta property="og:description" content="Tap a dish and it lands on your plate. What you see is what the rider brings.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Ofada House home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 8c5 5 5 19 0 24-5-5-5-19 0-24z" fill="currentColor"/></svg>
+    Ofada House
+  </a>
+  <nav><a href="#menu">Menu</a><a href="#kitchen">Kitchen</a><a href="#delivery">Delivery</a></nav>
+  <a class="nav-cta" href="#menu">Order</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1><span class="line">Set your</span> <span class="line">plate.</span></h1>
+      <p>Tap a dish and it lands on your plate. What you see is what the rider brings to your door, hot, anywhere in mainland Lagos.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#menu">Build my plate</a>
+        <span class="hint">Open 10am to 10pm, every day</span>
+      </div>
+    </div>
+    <div class="hero-plate" aria-hidden="true">
+      <div class="plate demo" id="demoPlate"></div>
+      <p class="plate-note">Saturday plate: jollof, dodo, suya</p>
+    </div>
+  </section>
+
+  <section class="menu-wrap" id="menu">
+    <div class="menu">
+      <h2>Today's pots</h2>
+      <p class="lede">Cooked this morning in Yaba. Tap <b>Add</b> and watch it go on your plate. Tap again for an extra portion.</p>
+      <ul class="dishes" id="dishes"></ul>
+    </div>
+    <aside class="tray" id="tray" aria-label="Your plate">
+      <button class="tray-toggle" id="trayToggle" aria-expanded="false">
+        <span class="mini-plate"></span>
+        <span class="tray-sum"><b id="countLabel">Your plate is empty</b><span id="miniTotal">₦0</span></span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="tray-body">
+        <div class="table">
+          <div class="plate" id="plate"><p class="empty">Your plate is waiting</p></div>
+          <div class="cup" id="cup"></div>
+        </div>
+        <ol class="receipt" id="receipt"></ol>
+        <div class="total"><span>Total, delivery included</span><b id="total">₦0</b></div>
+        <a class="btn wide disabled" id="send" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+        <p class="fine">Tap anything on the plate to take it off.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="kitchen" id="kitchen">
+    <figure class="k-photo big"><img src="/img/chef.webp" alt="Head cook in a blue kaftan standing by the serving counter" loading="lazy" width="1600" height="1067"></figure>
+    <div class="k-copy">
+      <h2>One kitchen, one pot at a time</h2>
+      <p>Mama Kemi started Ofada House in 2016 selling ofada rice from a cooler in Yaba. The stew is still made the long way: bleached palm oil, locust beans and peppers roasted until the kitchen smells like Saturday.</p>
+      <p>Everything on the menu is cooked the same morning. When a pot runs out, it shows as finished on this page, and we don't reheat it tomorrow.</p>
+      <dl class="facts">
+        <div><dt>9</dt><dd>dishes, cooked daily</dd></div>
+        <div><dt>40 min</dt><dd>average delivery</dd></div>
+        <div><dt>2016</dt><dd>first pot of ofada</dd></div>
+      </dl>
+    </div>
+    <figure class="k-photo tall"><img src="/img/vendor.webp" alt="Suya seller arranging spiced beef on a paper-lined tray" loading="lazy" width="1200" height="1600"><figcaption>Suya comes from Mallam Sani's grill, three streets away.</figcaption></figure>
+  </section>
+
+  <section class="delivery" id="delivery">
+    <h2>Where we deliver</h2>
+    <table>
+      <thead><tr><th>Area</th><th>Time to you</th><th>Delivery</th></tr></thead>
+      <tbody>
+        <tr><td>Yaba, Akoka, Ebute Metta</td><td>25–35 min</td><td>₦800</td></tr>
+        <tr><td>Surulere, Mushin, Shomolu</td><td>35–45 min</td><td>₦1,200</td></tr>
+        <tr><td>Ikeja, Maryland, Gbagada</td><td>45–60 min</td><td>₦1,800</td></tr>
+        <tr><td>Lekki, VI, Ikoyi</td><td>Saturdays only</td><td>₦2,500</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Prices on this page already include ₦800 delivery to Yaba. The rider confirms anything extra before leaving the kitchen.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="brand-foot">Ofada House</p>
+    <p>14 Herbert Macaulay Way, Yaba, Lagos · 0800 000 0000</p>
+  </div>
+  <p class="concept">A concept site. Ofada House is not a real restaurant. Designed and built by <a href="https://pinnaclecrypt.vercel.app">PinnacleCrypt</a> with AI.</p>
+  <details class="credits"><summary>Photo credits</summary><p>All photos from Pexels: jollof by Mohammad Fahim, red stew and akara by Tochukwu Ekeh, semo by Ellis Mbeku, fried rice by Merkhat Amangeldinov, dodo by Snappr, puff-puff by Keesha's Kitchen, suya by Alexandr Kozlenko, zobo by Israyosoy S., head cook by Dennis Ojenomoh, suya seller by EDRIS IBRAHEEM.</p></details>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
