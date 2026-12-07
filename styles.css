@@ -95,8 +95,6 @@ td:last-child,th:last-child{text-align:right}
 .foot{background:var(--palm);color:#dfe6d6;padding:50px clamp(20px,5vw,64px);display:grid;gap:18px;font-size:15px}
 .brand-foot{font-size:28px;font-weight:760;letter-spacing:-.03em;color:var(--cream)}
 .concept a{color:#fff}
-.credits summary{cursor:pointer;color:#fff}
-.credits p{margin-top:8px;color:#b7c4ad;max-width:900px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:99px;font-size:15px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .flyer{position:fixed;z-index:50;pointer-events:none;filter:drop-shadow(0 16px 16px rgba(60,30,10,.35))}
