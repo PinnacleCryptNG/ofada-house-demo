@@ -1,19 +1,19 @@
 const DISHES=[
- {id:'jollof',name:'Jollof & grilled chicken',desc:'Smoky party jollof, quarter chicken, peppers.',price:6500,img:'jollof',w:52},
- {id:'stew',name:'Red stew & efo riro',desc:'Assorted meat in pepper stew, spinach on the side.',price:5000,img:'stew',w:46},
- {id:'rice',name:'Fried rice with beef',desc:'Mixed veg, liver, boiled egg.',price:5500,img:'jollofegg',w:50},
- {id:'dodo',name:'Dodo',desc:'Ripe plantain, fried to order.',price:2000,img:'dodo',w:34},
- {id:'suya',name:'Suya sticks',desc:'Three sticks of spiced beef from Mallam Sani.',price:3500,img:'suya',w:26},
- {id:'semo',name:'Semo',desc:'Soft swallow, made to go with the stew.',price:1500,img:'semo',w:26},
- {id:'puff',name:'Puff-puff (6)',desc:'Light, sweet, still warm.',price:1500,img:'puff',w:30},
- {id:'akara',name:'Akara & pap',desc:'Bean fritters, custard pap, a slice of bread.',price:2500,img:'akara',w:42},
- {id:'zobo',name:'Zobo',desc:'Hibiscus, ginger and pineapple. Served cold.',price:1200,img:'zobo',drink:true}
+ {id:'jollof',name:'Jollof & grilled chicken',desc:'Smoky party jollof, quarter chicken, peppers.',price:14,img:'jollof',w:52},
+ {id:'stew',name:'Red stew & efo riro',desc:'Assorted meat in pepper stew, spinach on the side.',price:12,img:'stew',w:46},
+ {id:'rice',name:'Fried rice with beef',desc:'Mixed veg, liver, boiled egg.',price:13,img:'jollofegg',w:50},
+ {id:'dodo',name:'Dodo',desc:'Ripe plantain, fried to order.',price:5,img:'dodo',w:34},
+ {id:'suya',name:'Suya sticks',desc:'Three sticks of spiced beef from Mallam Sani.',price:8,img:'suya',w:26},
+ {id:'semo',name:'Semo',desc:'Soft swallow, made to go with the stew.',price:4,img:'semo',w:26},
+ {id:'puff',name:'Puff-puff (6)',desc:'Light, sweet, still warm.',price:4,img:'puff',w:30},
+ {id:'akara',name:'Akara & pap',desc:'Bean fritters, custard pap, a slice of bread.',price:6,img:'akara',w:42},
+ {id:'zobo',name:'Zobo',desc:'Hibiscus, ginger and pineapple. Served cold.',price:3,img:'zobo',drink:true}
 ];
 const SLOTS=[[40,42],[66,40],[60,67],[35,67],[52,24],[75,58],[27,52]];
 const plateCount=()=>[...order.keys()].filter(k=>!DISHES.find(d=>d.id===k).drink).length;
 const scale=()=>{const n=plateCount();return n<=3?1:n<=5?.84:.72};
-const DELIVERY=800;
-const fmt=n=>'₦'+n.toLocaleString('en-NG');
+const DELIVERY=3;
+const fmt=n=>'$'+n.toLocaleString('en-US');
 const $=s=>document.querySelector(s);
 const order=new Map();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -78,7 +78,7 @@ list.addEventListener('click',e=>{const b=e.target.closest('.add');if(b)add(b.cl
 function render(){
   let sub=0,count=0;const lines=[];
   for(const [id,q] of order){const d=DISHES.find(x=>x.id===id);sub+=d.price*q;count+=q;lines.push(`<li><span>${q} × ${d.name}</span><span>${fmt(d.price*q)}</span></li>`)}
-  $('#receipt').innerHTML=lines.join('')+(count?`<li><span>Delivery to Yaba</span><span>${fmt(DELIVERY)}</span></li>`:'');
+  $('#receipt').innerHTML=lines.join('')+(count?`<li><span>Delivery (up to 3 km)</span><span>${fmt(DELIVERY)}</span></li>`:'');
   const total=count?sub+DELIVERY:0;
   $('#total').textContent=fmt(total);$('#miniTotal').textContent=fmt(total);
   $('#countLabel').textContent=count?`${count} item${count>1?'s':''} on your plate`:'Your plate is empty';
